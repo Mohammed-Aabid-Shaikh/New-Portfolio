@@ -3,6 +3,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink, X, ArrowLeft, CheckCircle2, Grid } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 
+import ljivImg from '../assets/projects/ljiv.png';
+import miCreatorsImg from '../assets/projects/micreators.png';
+import courseraImg from '../assets/projects/corsera.png';
+import playoImg from '../assets/projects/playo.png';
+
 const Projects = () => {
   const [selectedProject, setSelectedProject] = useState(null);
   const [showAllProjects, setShowAllProjects] = useState(false);
@@ -29,7 +34,7 @@ const Projects = () => {
       tags: ['Django', 'Full Stack', 'Live Project'],
       status: 'Live',
       link: 'https://www.ljinnovationvillage.in/',
-      github: '#'
+      image: ljivImg
     },
     {
       title: 'MI Creators',
@@ -40,7 +45,7 @@ const Projects = () => {
       tags: ['Full Stack', 'Business Website'],
       status: 'Live',
       link: 'https://micreators.in/',
-      github: '#'
+      image: miCreatorsImg
     },
     {
       title: 'Self Attendance App',
@@ -50,8 +55,7 @@ const Projects = () => {
       features: ['Real-time Firebase Sync', 'Interactive Data Visualizations', 'PDF Report Export', 'Offline Capabilities'],
       tags: ['Android', 'Firebase'],
       status: 'Completed',
-      link: '#',
-      github: '#'
+      link: '#'
     },
     {
       title: 'Coursera Clone',
@@ -62,37 +66,37 @@ const Projects = () => {
       tags: ['Django', 'Learning Platform'],
       status: 'Completed',
       link: '#',
-      github: '#'
+      image: courseraImg
     },
     {
-      title: 'E-Commerce Dashboard',
-      initials: 'ED',
-      desc: 'A comprehensive admin dashboard for managing products, orders, and customer analytics with real-time charts.',
-      longDesc: 'The E-Commerce Dashboard is a powerful administrative tool built with React and Tailwind CSS. It features real-time charts, advanced data filtering, and secure user role management to handle high-volume store operations efficiently.',
-      features: ['Real-time Analytics', 'Inventory Management', 'Role-based Access', 'Data Visualization'],
-      tags: ['React', 'Dashboard'],
+      title: 'Playo - Sports & Activities Booking Platform',
+      initials: 'PL',
+      desc: 'A comprehensive, premium sports and fitness platform built on the MERN stack. It empowers users to book sports venues, find playing partners, organize matches, and manage their athletic profile.',
+      longDesc: 'Playo is a comprehensive, premium sports and fitness platform built on the MERN stack. It empowers users to book sports venues, find playing partners, organize matches, and manage their athletic profile. This project features a high-fidelity, highly interactive frontend with smooth animations and a robust, scalable backend with real-time capabilities.',
+      features: ['Modern Authentication', 'Real-time Chat & Notifications', 'Role-based Access', 'Dynamic Booking', 'Payment Integration', 'Social Partner System', 'Leaderboards', 'User Management', 'Analytics & System Overview'],
+      tags: ['MERN', 'Full Stack'],
       status: 'Completed',
       link: '#',
-      github: '#'
+      image: playoImg
     },
     {
-      title: 'AI Chat Interface',
-      initials: 'AI',
-      desc: 'A modern conversational UI built for interacting with advanced language models with streaming support.',
-      longDesc: 'This project implements a sleek, highly responsive chat interface designed for AI interactions. It supports markdown rendering, code block highlighting, and streaming text responses to create an engaging user experience.',
-      features: ['Streaming Responses', 'Markdown Support', 'Syntax Highlighting', 'Responsive Design'],
-      tags: ['React', 'OpenAI'],
+      title: 'PLAYO Application',
+      initials: 'PA',
+      desc: 'A cross-platform sports & activities mobile application.',
+      longDesc: 'PLAYO Application is a cross-platform, premium sports and fitness platform built with React Native. It empowers users to book sports venues, find playing partners, organize matches, and manage their athletic profile. This project features a high-fidelity, highly interactive frontend with smooth animations and a robust, scalable backend with real-time capabilities.',
+      features: ['User Authentication', 'Role-based Access', 'Dynamic Booking', 'Payment Integration', 'Social Partner System', 'Leaderboards', 'User Management', 'Analytics & System Overview'],
+      tags: ['React Native', 'Express.js', 'Node.js', 'MongoDB'],
       status: 'Completed',
-      link: '#',
-      github: '#'
+      link: '#'
     }
   ];
 
   // Component to render a single project card to avoid repetition
-  const ProjectCard = ({ project, index }) => (
+  const ProjectCard = ({ project, index, inModal = false }) => (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      whileInView={!inModal ? { opacity: 1, y: 0 } : undefined}
+      animate={inModal ? { opacity: 1, y: 0 } : undefined}
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
       className="group flex flex-col bg-card border border-border rounded-3xl overflow-hidden hover:shadow-2xl hover:-translate-y-2 transition-all duration-500"
@@ -101,17 +105,28 @@ const Projects = () => {
       <div className="h-64 md:h-72 bg-muted relative overflow-hidden flex items-center justify-center border-b border-border">
         {/* Wireframe Grid Background */}
         <div
-          className="absolute inset-0 transition-opacity duration-700 opacity-20 group-hover:opacity-40"
+          className="absolute inset-0 transition-opacity duration-700 opacity-20 group-hover:opacity-40 z-0"
           style={{
             backgroundImage: 'linear-gradient(to right, var(--color-border) 1px, transparent 1px), linear-gradient(to bottom, var(--color-border) 1px, transparent 1px)',
             backgroundSize: '40px 40px'
           }}
         ></div>
 
-        {/* Huge Initials */}
-        <h3 className="text-[10rem] md:text-[12rem] font-bold font-heading text-foreground/5 select-none transform group-hover:scale-110 transition-transform duration-700 ease-out z-0">
-          {project.initials}
-        </h3>
+        {/* Image or Initials */}
+        {project.image ? (
+          <div className="absolute inset-0 z-10 overflow-hidden">
+            <img
+              src={project.image}
+              alt={project.title}
+              className="w-full h-full object-contain transform group-hover:scale-105 transition-transform duration-700"
+            />
+            <div className="absolute inset-0 bg-background/10 group-hover:bg-transparent transition-colors duration-700"></div>
+          </div>
+        ) : (
+          <h3 className="text-[10rem] md:text-[12rem] font-bold font-heading text-foreground/5 select-none transform group-hover:scale-110 transition-transform duration-700 ease-out z-10 relative">
+            {project.initials}
+          </h3>
+        )}
 
         {/* Status Badge */}
         {project.status === 'Live' && (
@@ -152,15 +167,7 @@ const Projects = () => {
             <ExternalLink size={18} />
             View Details
           </button>
-          <a
-            href={project.github}
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-2 text-sm font-bold text-foreground hover:text-muted-foreground transition-colors uppercase tracking-widest"
-          >
-            <FaGithub size={18} />
-            Source Code
-          </a>
+
         </div>
       </div>
     </motion.div>
@@ -194,7 +201,7 @@ const Projects = () => {
         </div>
 
         <div className="mt-16 text-center">
-          <button 
+          <button
             onClick={() => setShowAllProjects(true)}
             className="inline-flex items-center gap-3 px-10 py-5 bg-foreground text-background rounded-full font-bold uppercase tracking-widest hover:scale-105 transition-transform shadow-xl cursor-pointer"
           >
@@ -213,10 +220,10 @@ const Projects = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 100 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-[90] bg-background flex flex-col overflow-y-auto"
+            className="fixed inset-0 z-[90] bg-background flex flex-col"
           >
             {/* Header Navbar */}
-            <div className="sticky top-0 w-full bg-background/80 backdrop-blur-xl border-b border-border z-10 px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+            <div className="flex-none w-full bg-background/80 backdrop-blur-xl border-b border-border z-10 px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
               <button
                 onClick={() => setShowAllProjects(false)}
                 className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest hover:opacity-70 transition-opacity"
@@ -232,19 +239,21 @@ const Projects = () => {
               </button>
             </div>
 
-            {/* Content */}
-            <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12 md:py-24">
-              <div className="mb-16">
-                <h2 className="text-5xl md:text-7xl font-bold font-heading mb-6 tracking-tight">Project Archive</h2>
-                <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl">
-                  A complete collection of my freelance work, personal projects, and technical experiments.
-                </p>
-              </div>
+            {/* Content Area */}
+            <div className="flex-1 overflow-y-auto w-full" data-lenis-prevent>
+              <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12 md:py-24">
+                <div className="mb-16">
+                  <h2 className="text-5xl md:text-7xl font-bold font-heading mb-6 tracking-tight">Project Archive</h2>
+                  <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl">
+                    A complete collection of my freelance work, personal projects, and technical experiments.
+                  </p>
+                </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-                {projects.map((project, index) => (
-                  <ProjectCard key={index} project={project} index={index} />
-                ))}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                  {projects.map((project, index) => (
+                    <ProjectCard key={index} project={project} index={index} inModal={true} />
+                  ))}
+                </div>
               </div>
             </div>
           </motion.div>
@@ -259,10 +268,10 @@ const Projects = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 100 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-[100] bg-background flex flex-col overflow-y-auto"
+            className="fixed inset-0 z-[100] bg-background flex flex-col"
           >
             {/* Header Navbar */}
-            <div className="sticky top-0 w-full bg-background/80 backdrop-blur-xl border-b border-border z-10 px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+            <div className="flex-none w-full bg-background/80 backdrop-blur-xl border-b border-border z-10 px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
               <button
                 onClick={() => setSelectedProject(null)}
                 className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest hover:opacity-70 transition-opacity"
@@ -278,63 +287,75 @@ const Projects = () => {
               </button>
             </div>
 
-            {/* Modal Content */}
-            <div className="max-w-5xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12 md:py-24">
+            {/* Modal Content Area */}
+            <div className="flex-1 overflow-y-auto w-full" data-lenis-prevent>
+              <div className="max-w-5xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12 md:py-24">
 
-              {/* Massive Title Cover */}
-              <div className="w-full h-64 md:h-96 bg-muted rounded-3xl border border-border relative overflow-hidden flex items-center justify-center mb-12">
-                <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'linear-gradient(to right, var(--color-border) 1px, transparent 1px), linear-gradient(to bottom, var(--color-border) 1px, transparent 1px)', backgroundSize: '40px 40px' }}></div>
-                <h1 className="text-[12rem] md:text-[18rem] font-bold font-heading text-foreground/5 select-none pointer-events-none">
-                  {selectedProject.initials}
-                </h1>
-              </div>
+                {/* Massive Title Cover */}
+                <div className="w-full h-64 md:h-96 bg-muted rounded-3xl border border-border relative overflow-hidden flex items-center justify-center mb-12 group">
+                  <div className="absolute inset-0 opacity-20 z-0" style={{ backgroundImage: 'linear-gradient(to right, var(--color-border) 1px, transparent 1px), linear-gradient(to bottom, var(--color-border) 1px, transparent 1px)', backgroundSize: '40px 40px' }}></div>
 
-              {/* Title and Action Buttons */}
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12">
-                <div>
-                  <h2 className="text-4xl md:text-6xl font-bold font-heading mb-4 tracking-tight">{selectedProject.title}</h2>
-                  <div className="flex flex-wrap gap-2">
-                    {selectedProject.tags.map((tag, i) => (
-                      <span key={i} className="text-xs font-bold px-3 py-1 bg-muted border border-border rounded-full uppercase tracking-widest text-foreground/80">
-                        {tag}
-                      </span>
-                    ))}
+                  {selectedProject.image ? (
+                    <div className="absolute inset-0 z-10">
+                      <img
+                        src={selectedProject.image}
+                        alt={selectedProject.title}
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
+                  ) : (
+                    <h1 className="text-[12rem] md:text-[18rem] font-bold font-heading text-foreground/5 select-none pointer-events-none z-10 relative">
+                      {selectedProject.initials}
+                    </h1>
+                  )}
+                </div>
+
+                {/* Title and Action Buttons */}
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12">
+                  <div>
+                    <h2 className="text-4xl md:text-6xl font-bold font-heading mb-4 tracking-tight">{selectedProject.title}</h2>
+                    <div className="flex flex-wrap gap-2">
+                      {selectedProject.tags.map((tag, i) => (
+                        <span key={i} className="text-xs font-bold px-3 py-1 bg-muted border border-border rounded-full uppercase tracking-widest text-foreground/80">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    {selectedProject.link && selectedProject.link !== '#' && (
+                      <a href={selectedProject.link} target="_blank" rel="noreferrer" className="flex items-center gap-2 px-6 py-3 bg-foreground text-background rounded-full font-bold uppercase tracking-widest text-sm hover:scale-105 transition-transform">
+                        <ExternalLink size={18} /> Visit Site
+                      </a>
+                    )}
                   </div>
                 </div>
-                <div className="flex items-center gap-4">
-                  <a href={selectedProject.link} target="_blank" rel="noreferrer" className="flex items-center gap-2 px-6 py-3 bg-foreground text-background rounded-full font-bold uppercase tracking-widest text-sm hover:scale-105 transition-transform">
-                    <ExternalLink size={18} /> Visit Site
-                  </a>
-                  <a href={selectedProject.github} target="_blank" rel="noreferrer" className="flex items-center gap-2 px-6 py-3 bg-background text-foreground border border-border rounded-full font-bold uppercase tracking-widest text-sm hover:bg-muted transition-colors">
-                    <FaGithub size={18} /> Code
-                  </a>
+
+                <hr className="border-border mb-12" />
+
+                {/* Detailed Content */}
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                  <div className="lg:col-span-2">
+                    <h3 className="text-2xl font-bold font-heading mb-6 uppercase tracking-widest">Project Overview</h3>
+                    <p className="text-lg text-muted-foreground leading-relaxed mb-8">
+                      {selectedProject.longDesc}
+                    </p>
+                  </div>
+
+                  <div>
+                    <h3 className="text-xl font-bold font-heading mb-6 uppercase tracking-widest">Key Features</h3>
+                    <ul className="space-y-4">
+                      {selectedProject.features.map((feature, i) => (
+                        <li key={i} className="flex items-start gap-3">
+                          <CheckCircle2 size={20} className="text-foreground mt-0.5 shrink-0" />
+                          <span className="text-muted-foreground">{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
+
               </div>
-
-              <hr className="border-border mb-12" />
-
-              {/* Detailed Content */}
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-                <div className="lg:col-span-2">
-                  <h3 className="text-2xl font-bold font-heading mb-6 uppercase tracking-widest">Project Overview</h3>
-                  <p className="text-lg text-muted-foreground leading-relaxed mb-8">
-                    {selectedProject.longDesc}
-                  </p>
-                </div>
-
-                <div>
-                  <h3 className="text-xl font-bold font-heading mb-6 uppercase tracking-widest">Key Features</h3>
-                  <ul className="space-y-4">
-                    {selectedProject.features.map((feature, i) => (
-                      <li key={i} className="flex items-start gap-3">
-                        <CheckCircle2 size={20} className="text-foreground mt-0.5 shrink-0" />
-                        <span className="text-muted-foreground">{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
             </div>
           </motion.div>
         )}
