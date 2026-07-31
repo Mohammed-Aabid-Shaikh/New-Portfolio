@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { ArrowRight, ChevronDown } from 'lucide-react';
+import PortalButton from '../components/PortalButton';
 
 const Hero = () => {
   return (
@@ -57,16 +58,10 @@ const Hero = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.4 }}
         >
-          <a
-            href="#projects"
-            className="group flex items-center justify-center gap-3 bg-foreground text-background px-10 py-4 rounded-full font-bold uppercase tracking-[0.15em] hover:scale-105 transition-transform duration-300 text-sm shadow-xl"
-          >
-            Explore Work
-            <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-          </a>
+          <PortalButton href="#projects" text="EXPLORE WORK" />
           <a
             href="#contact"
-            className="flex items-center justify-center bg-background text-foreground border border-border px-10 py-4 rounded-full font-bold uppercase tracking-[0.15em] hover:bg-muted hover:border-foreground/30 transition-all duration-300 text-sm"
+            className="flex items-center justify-center w-[220px] sm:w-[240px] h-[60px] sm:h-[64px] bg-background text-foreground border border-border rounded-full font-bold uppercase tracking-[0.15em] hover:bg-muted hover:border-foreground/30 transition-all duration-300 text-sm"
           >
             Hire Me
           </a>

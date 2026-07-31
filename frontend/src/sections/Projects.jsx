@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, X, ArrowLeft, CheckCircle2, Grid } from 'lucide-react';
+import { ExternalLink, X, ArrowLeft, CheckCircle2, Grid, ArrowRight } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 
 import ljivImg from '../assets/projects/ljiv.png';
@@ -91,87 +91,61 @@ const Projects = () => {
     }
   ];
 
-  // Component to render a single project card to avoid repetition
-  const ProjectCard = ({ project, index, inModal = false }) => (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={!inModal ? { opacity: 1, y: 0 } : undefined}
-      animate={inModal ? { opacity: 1, y: 0 } : undefined}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="group flex flex-col bg-card border border-border rounded-3xl overflow-hidden hover:shadow-2xl hover:-translate-y-2 transition-all duration-500"
-    >
-      {/* Abstract Visual Cover */}
-      <div className="h-64 md:h-72 bg-muted relative overflow-hidden flex items-center justify-center border-b border-border">
-        {/* Wireframe Grid Background */}
-        <div
-          className="absolute inset-0 transition-opacity duration-700 opacity-20 group-hover:opacity-40 z-0"
-          style={{
-            backgroundImage: 'linear-gradient(to right, var(--color-border) 1px, transparent 1px), linear-gradient(to bottom, var(--color-border) 1px, transparent 1px)',
-            backgroundSize: '40px 40px'
-          }}
-        ></div>
+  // Array of varied heights for the masonry layout effect
+  const cardHeights = ['h-64', 'h-72', 'h-48', 'h-56', 'h-72', 'h-56'];
 
-        {/* Image or Initials */}
-        {project.image ? (
-          <div className="absolute inset-0 z-10 overflow-hidden">
+  // Component to render a single project card to avoid repetition
+  const ProjectCard = ({ project, index, inModal = false }) => {
+    const heightClass = cardHeights[index % cardHeights.length];
+    return (
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={!inModal ? { opacity: 1, y: 0 } : undefined}
+        animate={inModal ? { opacity: 1, y: 0 } : undefined}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5, delay: index * 0.1 }}
+        className="break-inside-avoid mb-4 sm:mb-5"
+      >
+        <button
+          onClick={() => setSelectedProject(project)}
+          className="group relative w-full text-left overflow-hidden ring-1 ring-border bg-card rounded-3xl shadow-sm block cursor-pointer border-0 p-0"
+        >
+          {/* Project Image */}
+          {project.image ? (
             <img
               src={project.image}
               alt={project.title}
-              className="w-full h-full object-contain transform group-hover:scale-105 transition-transform duration-700"
+              className={`w-full object-cover transition-transform duration-500 group-hover:scale-105 ${heightClass}`}
             />
-            <div className="absolute inset-0 bg-background/10 group-hover:bg-transparent transition-colors duration-700"></div>
+          ) : (
+            <div className={`w-full flex items-center justify-center bg-muted transition-transform duration-500 group-hover:scale-105 ${heightClass}`}>
+              <h3 className="text-[6rem] font-bold font-heading text-foreground/10 select-none pointer-events-none">
+                {project.initials}
+              </h3>
+            </div>
+          )}
+
+          {/* Gradient Overlay */}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+
+          {/* Text Content */}
+          <div className="absolute bottom-0 left-0 right-0 p-5">
+            <p className="text-xs text-white/70 tracking-wide uppercase">
+              {project.tags[0]} {project.tags[1] && `• ${project.tags[1]}`}
+            </p>
+            <div className="mt-1 flex items-center justify-between">
+              <h4 className="text-base sm:text-lg tracking-tight font-medium text-white line-clamp-1 pr-4">
+                {project.title}
+              </h4>
+              <span className="inline-flex shrink-0 h-8 w-8 items-center justify-center rounded-full bg-white/90 text-neutral-900 group-hover:bg-white transition-colors">
+                <ArrowRight size={16} strokeWidth={2.5} />
+              </span>
+            </div>
           </div>
-        ) : (
-          <h3 className="text-[10rem] md:text-[12rem] font-bold font-heading text-foreground/5 select-none transform group-hover:scale-110 transition-transform duration-700 ease-out z-10 relative">
-            {project.initials}
-          </h3>
-        )}
-
-        {/* Status Badge */}
-        {project.status === 'Live' && (
-          <div className="absolute top-6 right-6 px-4 py-1.5 bg-foreground text-background text-xs font-bold rounded-full uppercase tracking-wider flex items-center gap-2 shadow-lg z-10">
-            <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-            Live
-          </div>
-        )}
-      </div>
-
-      {/* Project Details */}
-      <div className="p-8 md:p-10 flex flex-col flex-grow">
-        <h4 className="text-3xl font-bold font-heading mb-4 group-hover:text-foreground/80 transition-colors">
-          {project.title}
-        </h4>
-        <p className="text-muted-foreground text-lg mb-8 flex-grow leading-relaxed">
-          {project.desc}
-        </p>
-
-        {/* Tags */}
-        <div className="flex flex-wrap gap-2 mb-10">
-          {project.tags.map((tag, i) => (
-            <span
-              key={i}
-              className="text-xs font-bold px-4 py-2 bg-background border border-border rounded-full uppercase tracking-widest text-foreground/80 group-hover:border-foreground/30 transition-colors"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-
-        {/* Footer Links */}
-        <div className="flex items-center justify-between pt-6 border-t border-border mt-auto">
-          <button
-            onClick={() => setSelectedProject(project)}
-            className="flex items-center gap-2 text-sm font-bold text-foreground hover:text-muted-foreground transition-colors uppercase tracking-widest cursor-pointer"
-          >
-            <ExternalLink size={18} />
-            View Details
-          </button>
-
-        </div>
-      </div>
-    </motion.div>
-  );
+        </button>
+      </motion.div>
+    );
+  };
 
   return (
     <section id="projects" className="py-24 relative">
@@ -193,22 +167,24 @@ const Projects = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-          {/* Render only first 4 projects on home page */}
-          {projects.slice(0, 4).map((project, index) => (
+        <div className="columns-1 md:columns-2 lg:columns-3 gap-4 sm:gap-5">
+          {/* Render up to 6 projects on home page */}
+          {projects.slice(0, 6).map((project, index) => (
             <ProjectCard key={index} project={project} index={index} />
           ))}
         </div>
 
-        <div className="mt-16 text-center">
-          <button
-            onClick={() => setShowAllProjects(true)}
-            className="inline-flex items-center gap-3 px-10 py-5 bg-foreground text-background rounded-full font-bold uppercase tracking-widest hover:scale-105 transition-transform shadow-xl cursor-pointer"
-          >
-            <Grid size={20} />
-            View More Projects
-          </button>
-        </div>
+        {projects.length > 6 && (
+          <div className="mt-16 text-center">
+            <button
+              onClick={() => setShowAllProjects(true)}
+              className="inline-flex items-center gap-3 px-10 py-5 bg-foreground text-background rounded-full font-bold uppercase tracking-widest hover:scale-105 transition-transform shadow-xl cursor-pointer"
+            >
+              <Grid size={20} />
+              View More Projects
+            </button>
+          </div>
+        )}
 
       </div>
 
@@ -249,7 +225,7 @@ const Projects = () => {
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <div className="columns-1 md:columns-2 lg:columns-3 gap-4 sm:gap-5">
                   {projects.map((project, index) => (
                     <ProjectCard key={index} project={project} index={index} inModal={true} />
                   ))}
