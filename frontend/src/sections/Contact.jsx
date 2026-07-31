@@ -99,7 +99,7 @@ const Contact = () => {
                 <p className="text-sm font-bold tracking-[0.2em] uppercase text-muted-foreground mb-6">Digital Presence</p>
                 <div className="flex items-center gap-6">
                   <a
-                    href="https://linkedin.com/in/yourusername"
+                    href="https://linkedin.com/in/mohammed-aabid-shaikh"
                     target="_blank"
                     rel="noreferrer"
                     className="flex items-center justify-center w-16 h-16 rounded-full border border-border bg-background text-foreground hover:bg-foreground hover:text-background transition-all duration-300 transform hover:-translate-y-2 shadow-sm"
@@ -108,7 +108,7 @@ const Contact = () => {
                     <FaLinkedin size={24} />
                   </a>
                   <a
-                    href="https://github.com/yourusername"
+                    href="https://github.com/Mohammed-Aabid-Shaikh"
                     target="_blank"
                     rel="noreferrer"
                     className="flex items-center justify-center w-16 h-16 rounded-full border border-border bg-background text-foreground hover:bg-foreground hover:text-background transition-all duration-300 transform hover:-translate-y-2 shadow-sm"

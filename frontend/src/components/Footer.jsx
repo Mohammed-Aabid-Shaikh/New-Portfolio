@@ -70,7 +70,7 @@ const Footer = () => {
               <a href="https://github.com/Mohammed-Aabid-Shaikh" target="_blank" rel="noreferrer" className="text-background/50 hover:text-background transition-colors transform hover:-translate-y-1 duration-300" aria-label="GitHub">
                 <FaGithub size={28} />
               </a>
-              <a href="www.linkedin.com/in/mohammed-aabid-shaikh" target="_blank" rel="noreferrer" className="text-background/50 hover:text-background transition-colors transform hover:-translate-y-1 duration-300" aria-label="LinkedIn">
+              <a href="https://linkedin.com/in/mohammed-aabid-shaikh" target="_blank" rel="noreferrer" className="text-background/50 hover:text-background transition-colors transform hover:-translate-y-1 duration-300" aria-label="LinkedIn">
                 <FaLinkedin size={28} />
               </a>
               <a href="mailto:shaikhmohammedaabid@gmail.com" className="text-background/50 hover:text-background transition-colors transform hover:-translate-y-1 duration-300" aria-label="Email">
